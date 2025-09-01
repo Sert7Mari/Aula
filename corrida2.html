@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corrida de Cavalos - Apostas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-blue-900 to-purple-900 min-h-screen text-white">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Cabeçalho -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-yellow-400 mb-2">🏇 CORRIDA DE CAVALOS 🏇</h1>
+            <div class="bg-white bg-opacity-20 rounded-lg p-4 inline-block">
+                <p class="text-2xl font-semibold">💰 Saldo: <span id="saldo" class="text-yellow-400">100</span> moedas</p>
+            </div>
+        </div>
+
+        <!-- Pista de Corrida -->
+        <div class="flex justify-center">
+            <div class="rounded-lg p-6 mb-8 relative overflow-hidden mx-auto" 
+                 id="pista-container">
+                
+                <!-- Linha de chegada -->
+                <div class="absolute top-0 right-0 w-2 h-full bg-yellow-400 z-10"></div>
+                
+                <!-- Cavalos -->
+                <div id="pista" class="relative h-full">
+                    <!-- Os cavalos serão inseridos via JavaScript -->
+                </div>
+                
+                <!-- Faixas da pista -->
+                <div class="absolute top-1/8 w-full h-px bg-white opacity-30"></div>
+                <div class="absolute top-2/8 w-full h-px bg-white opacity-30"></div>
+                <div class="absolute top-3/8 w-full h-px bg-white opacity-30"></div>
+                <div class="absolute top-4/8 w-full h-px bg-white opacity-30"></div>
+                <div class="absolute top-5/8 w-full h-px bg-white opacity-30"></div>
+                <div class="absolute top-6/8 w-full h-px bg-white opacity-30"></div>
+                <div class="absolute top-7/8 w-full h-px bg-white opacity-30"></div>
+            </div>
+        </div>
+
+        <!-- Área de Apostas -->
+        <div class="bg-gray-800 bg-opacity-50 rounded-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-yellow-400 mb-4">💰 FAÇA SUA APOSTA</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Escolha do Cavalo -->
+                <div>
+                    <label class="block text-lg font-semibold mb-2">Escolha seu cavalo:</label>
+                    <div class="grid grid-cols-4 gap-4" id="container-botoes-cavalos">
+                        <button class="cavalo-btn flex flex-col items-center p-2 rounded border-2 border-transparent hover:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition" data-cavalo="1" title="Cavalo 1 - Corredor Veloz">
+                            <img src="a roxa.PNG" alt="Cavalo 1" class="w-20 h-20 object-cover mb-2" />
+                            <span class="text-white font-semibold text-center">Corredor Veloz</span>
+                        </button>
+                        <button class="cavalo-btn flex flex-col items-center p-2 rounded border-2 border-transparent hover:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition" data-cavalo="2" title="Cavalo 2 - Relâmpago Branco">
+                            <img src="a roza.PNG" alt="Cavalo 2" class="w-20 h-20 object-cover mb-2" />
+                            <span class="text-white font-semibold text-center">Relâmpago Branco</span>
+                        </button>
+                        <button class="cavalo-btn flex flex-col items-center p-2 rounded border-2 border-transparent hover:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition" data-cavalo="3" title="Cavalo 3 - Foguete Negro">
+                            <img src="caipira.PNG" alt="Cavalo 3" class="w-20 h-20 object-cover mb-2" />
+                            <span class="text-white font-semibold text-center">Foguete Negro</span>
+                        </button>
+                        <button class="cavalo-btn flex flex-col items-center p-2 rounded border-2 border-transparent hover:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition" data-cavalo="4" title="Cavalo 4 - Dourado Real">
+                            <img src="colorida.PNG" alt="Cavalo 4" class="w-20 h-20 object-cover mb-2" />
+                            <span class="text-white font-semibold text-center">Dourado Real</span>
+                        </button>
+                        <button class="cavalo-btn flex flex-col items-center p-2 rounded border-2 border-transparent hover:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition" data-cavalo="5" title="Cavalo 5 - Malhado Veloz">
+                            <img src="rosa e amarelo .PNG" alt="Cavalo 5" class="w-20 h-20 object-cover mb-2" />
+                            <span class="text-white font-semibold text-center">Malhado Veloz</span>
+                        </button>
+                        <button class="cavalo-btn flex flex-col items-center p-2 rounded border-2 border-transparent hover:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition" data-cavalo="6" title="Cavalo 6 - Ruão Poderoso">
+                            <img src="roxa principal.PNG" alt="Cavalo 6" class="w-20 h-20 object-cover mb-2" />
+                            <span class="text-white font-semibold text-center">Ruão Poderoso</span>
+                        </button>
+                        <button class="cavalo-btn flex flex-col items-center p-2 rounded border-2 border-transparent hover:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition" data-cavalo="7" title="Cavalo 7 - Alazão Fogoso">
+                            <img src="spikc.png" alt="Cavalo 7" class="w-20 h-20 object-cover mb-2" />
+                            <span class="text-white font-semibold text-center">Alazão Fogoso</span>
+                        </button>
+                        <button class="cavalo-btn flex flex-col items-center p-2 rounded border-2 border-transparent hover:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition" data-cavalo="8" title="Cavalo 8 - Pintado Exótico">
+                            <img src="princesa.png" alt="Cavalo 8" class="w-20 h-20 object-cover mb-2" />
+                            <span class="text-white font-semibold text-center">Pintado Exótico</span>
+                        </button>
+                    </div>
+                    <p class="mt-2 text-center">Cavalo escolhido: <span id="cavalo-escolhido" class="font-bold text-yellow-400">Nenhum</span></p>
+                </div>
+
+                <!-- Valor da Aposta -->
+                <div>
+                    <label class="block text-lg font-semibold mb-2">Valor da aposta:</label>
+                    <input type="number" id="aposta" min="1" max="100" value="10" 
+                           class="w-full p-3 rounded bg-gray-700 text-white border border-gray-600 focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400">
+                    <div class="flex gap-2 mt-2">
+                        <button id="btn-mais5" class="flex-1 bg-gray-600 hover:bg-gray-700 p-2 rounded">+5</button>
+                        <button id="btn-mais10" class="flex-1 bg-gray-600 hover:bg-gray-700 p-2 rounded">+10</button>
+                        <button id="btn-mais25" class="flex-1 bg-gray-600 hover:bg-gray-700 p-2 rounded">+25</button>
+                        <button id="btn-tudo" class="flex-1 bg-yellow-600 hover:bg-yellow-700 p-2 rounded">TUDO</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão Iniciar Corrida -->
+            <div class="text-center mt-6">
+                <button id="btn-corrida" 
+                        class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-full text-xl transition-all transform hover:scale-105">
+                    🏁 INICIAR CORRIDA 🏁
+                </button>
+            </div>
+        </div>
+
+        <!-- Resultados -->
+        <div id="resultados" class="hidden bg-gray-800 bg-opacity-50 rounded-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-yellow-400 mb-4">🎉 RESULTADOS 🎉</h2>
+            
+            <!-- Pódio -->
+            <div class="grid grid-cols-3 gap-4 mb-6" id="podio">
+                <!-- Pódio será preenchido via JavaScript -->
+            </div>
+
+            <!-- Mensagem do Resultado -->
+            <div id="mensagem-resultado" class="text-center p-4 rounded-lg bg-white bg-opacity-10">
+                <!-- Mensagem será preenchida via JavaScript -->
+            </div>
+
+            <div class="text-center mt-6">
+                <button id="btn-reiniciar" 
+                        class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg">
+                    🔄 Jogar Novamente
+                </button>
+            </div>
+        </div>
+
+        <!-- Área do Vencedor (aparece quando o jogador ganha) -->
+        <div id="vencedor-container" class="hidden fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
+            <div class="text-center bg-gradient-to-br from-yellow-400 to-red-500 p-8 rounded-lg shadow-2xl">
+                <h1 class="text-6xl font-bold text-white mb-4">🎉 VENCEDOR! 🎉</h1>
+                <p class="text-2xl mb-4">Seu cavalo chegou em 1º lugar!</p>
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4f137d5c-7869-4b87-8858-384d957603ce.png" alt="Cavalo vencedor com jóquei sorrindo e troféu" class="mx-auto mb-4 rounded-lg shadow-lg" />
+                <p class="text-xl mb-4">Você ganhou <span id="ganho" class="font-bold">0</span> moedas!</p>
+                <button id="btn-fechar-vencedor" 
+                        class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg">
+                    Continuar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

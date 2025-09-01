@@ -1,0 +1,53 @@
+@keyframes corrida {
+    0% { left: 0; }
+    100% { left: calc(100% - 60px); }
+}
+
+@keyframes confete {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+.cavalo {
+    animation: corrida 5s linear forwards;
+    animation-play-state: paused;
+}
+
+.podium-1 {
+    background: linear-gradient(145deg, #ffd700, #ffed4e);
+    box-shadow: 0 0 30px #ffd700;
+    transform: scale(1.2);
+}
+
+.podium-2 {
+    background: linear-gradient(145deg, #c0c0c0, #e0e0e0);
+    box-shadow: 0 0 20px #c0c0c0;
+}
+
+.podium-3 {
+    background: linear-gradient(145deg, #cd7f32, #e39e5a);
+    box-shadow: 0 0 15px #cd7f32;
+}
+
+.confete {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: #ff0000;
+    animation: confete 3s ease-in forwards;
+    z-index: 1000;
+}
+
+.cavalo-selecionado {
+    border-color: #fbbf24 !important;
+    box-shadow: 0 0 15px #fbbf24;
+    transform: scale(1.1);
+}
+
+#pista-container {
+    height: 500px; 
+    width: 1300px;
+    background-image: url('Gemini_Generated_Image_p2rh7kp2rh7kp2rh.png'); 
+    background-size: cover; 
+    background-position: center;
+}
